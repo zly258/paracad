@@ -1,6 +1,6 @@
 <h1 align="center">ParaCad</h1>
 
-<p align="center">A browser-based, node-driven parametric 3D modeling workbench built with React, TypeScript, and Three.js.</p>
+<p align="center"><b>Build and iterate parametric 3D models visually in your browser: connect parameters, sketches and geometry operations, preview live and export GLB/OBJ.</b></p>
 
 <p align="center">
   <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>

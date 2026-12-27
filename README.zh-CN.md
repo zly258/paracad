@@ -1,6 +1,6 @@
 <h1 align="center">ParaCad</h1>
 
-<p align="center">基于 React、TypeScript 与 Three.js 构建的浏览器端节点式参数化三维建模工作台。</p>
+<p align="center"><b>无需安装桌面 CAD，通过可视化节点连接参数、草图和几何运算，在浏览器内实时预览与迭代参数化模型。</b></p>
 
 <p align="center">
   <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>
