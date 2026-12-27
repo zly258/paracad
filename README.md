@@ -26,31 +26,19 @@ ParaCad combines a visual node graph editor with a real-time Three.js viewport s
 
 ParaCad follows a three-layer architecture documented in [docs/architecture.md](./docs/architecture.md):
 
-```text
-┌──────────────────────────────────────────────────────────────────────┐
-│                   View & Interaction Layer (components/)             │
-│  ┌──────────────────┐   ┌──────────────────┐   ┌──────────────────┐  │
-│  │    NodeTree      │   │    NodeCanvas    │   │ Viewer3D + Log   │  │
-│  │ (Library/Presets)│   │ (Graph Editor)   │   │ (Three.js View)  │  │
-│  └────────┬─────────┘   └────────┬─────────┘   └────────▲─────────┘  │
-└───────────┼──────────────────────┼──────────────────────┼────────────┘
-            │                      │ edit / trigger       │ render
-            ▼                      ▼                      │
-┌──────────────────────────────────────────────────────────────────────┐
-│            State & Graph Scheduling Layer (store/, core/)            │
-│  ┌──────────────────┐   ┌──────────────────┐   ┌──────────────────┐  │
-│  │   GraphStore     │──▶│   computeGraph   │──▶│   nodeExecutor   │  │
-│  │ (State/History)  │   │ (Solver / Cache) │   │ (Node Handlers)  │  │
-│  └──────────────────┘   └──────────────────┘   └────────┬─────────┘  │
-└─────────────────────────────────────────────────────────┼────────────┘
-                                                          │ meshes
-                                                          ▼
-┌──────────────────────────────────────────────────────────────────────┐
-│              Runtime Kernel & Export Layer (core/kernel/, utils/)    │
-│  ┌──────────────────────────────┐   ┌─────────────────────────────┐  │
-│  │ Three.js Runtime & CSG       │   │ modelExport (GLB / OBJ)     │  │
-│  └──────────────────────────────┘   └─────────────────────────────┘  │
-└──────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    UI["Node editor and presets"]
+    Store["GraphStore and history"]
+    Solve["Graph solver and node executor"]
+    Core["Three.js / CSG kernel"]
+    View["Live 3D viewport"]
+    Export["GLB / OBJ export"]
+    UI --> Store
+    Store --> Solve
+    Solve --> Core
+    Core --> View
+    Core --> Export
 ```
 
 ## Usage Example
